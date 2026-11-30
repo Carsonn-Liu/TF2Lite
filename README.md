@@ -4,8 +4,8 @@
 
 A lightweight replacement for Jonsbo's J-Center for the **Jonsbo TF2-360SC** AIO, whose pump head
 has a 480×480 screen. It shows live CPU/GPU temperatures in the official layouts, lets you pick any
-background, and turns the screen off at shutdown, as J-Center does. It uses about 60 MB of RAM
-instead of about 300 MB, and has no installer, tray UI or telemetry.
+background, and turns the screen off at shutdown, as J-Center does. It uses about 10 MB of RAM in Task Manager (J-Center: about 300 MB)
+and has no installer, tray UI or telemetry.
 
 - `TF2Lite.exe monitor`: the background service. It keeps the screen's data theme alive, streams
   sensor values every 3 s, applies background/layout changes live, and blacks the screen out on
@@ -17,15 +17,19 @@ Protocol notes: [docs/protocol.md](docs/protocol.md).
 
 ## Setup
 
-The repository has only source code. Vendor files are not redistributed. Put these next to the exes:
+Download the [latest release](https://github.com/Carsonn-Liu/TF2Lite/releases/latest), or build it yourself (below). Then add **adb** next to the exes:
 
-| File | Where from |
+- Download [Android SDK Platform-Tools for Windows](https://dl.google.com/android/repository/platform-tools-latest-windows.zip)
+  ([release page](https://developer.android.com/tools/releases/platform-tools)) and copy `adb.exe`, `AdbWinApi.dll` and
+  `AdbWinUsbApi.dll` from its `platform-tools` folder.
+
+Included in the repo and release:
+
+| Path | What |
 |---|---|
-| `adb.exe`, `AdbWinApi.dll`, `AdbWinUsbApi.dll` | Android SDK [platform-tools](https://developer.android.com/tools/releases/platform-tools), or J-Center's `ADB` folder |
-| `LibreHardwareMonitorLib.dll` (0.9.x) | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) release (MPL-2.0) |
-| `themes\` (`logo230313.gif`, `theme2.png` … `theme8.png`, `theme4.gif`, `theme5.gif`) | J-Center's `LocalVideo\ThemeImage` folder. Optional, but needed for the official themes |
-| `themes\preview\layout1.png` … `layout8.png` | Optional sample screenshots for the picker. Make them with *Live view* |
-
+| `themes\` | The 8 official J-Center backgrounds (`logo230313.gif`, `theme2.png` … `theme8.png`, `theme4.gif`, `theme5.gif`). They are © Jonsbo / J-Center, included so the official themes work out of the box |
+| `themes\preview\layout1.png` … `layout8.png` | Screenshots of each official layout on the device, shown by the picker |
+| `LibreHardwareMonitorLib.dll` (release only) | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) 0.9.x, MPL-2.0. Needed to build from source |
 Build (uses the .NET Framework 4 compiler that ships with Windows):
 
 ```
@@ -63,7 +67,7 @@ layout=6          ; 1-8, optional. Built-in themes use their own layout, other i
 ## Credits and disclaimer
 
 Not affiliated with Jonsbo or the J-Center developers. The protocol was worked out by observing
-the vendor app and testing on the device. No vendor code or assets are included. Use at your own
+the vendor app and testing on the device. No vendor code is included. The official theme images in `themes\` belong to Jonsbo. Use at your own
 risk.
 
 MIT licensed, see [LICENSE](LICENSE).

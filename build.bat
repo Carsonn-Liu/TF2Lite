@@ -16,4 +16,5 @@ if not exist "%LHM%" (
 "%CSC%" /nologo /optimize /target:winexe /r:System.Drawing.dll /r:System.Windows.Forms.dll /out:out\TF2Background.exe src\TF2Background.cs || exit /b 1
 if not exist out\LibreHardwareMonitorLib.dll copy /y "%LHM%" out\ >nul
 copy /y start_monitor.ps1 out\ >nul
+xcopy /e /i /y /q themes out\themes >nul
 echo Built out\TF2Lite.exe and out\TF2Background.exe
