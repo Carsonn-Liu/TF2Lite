@@ -315,13 +315,15 @@ class TF2Lite
 
     static string SendPacketLocked(byte[] p, int holdMs)
     {
-        RunAdb("-s " + serial + " forward tcp:" + LocalPort + " tcp:22222");
         for (int attempt = 0; attempt < 2; attempt++)
         {
             try
             {
                 if (sock == null || !sock.Connected)
                 {
+                    // Only (re)create the adb port forward when reconnecting: spawning adb for every packet
+                    // costs a process every 3 s and can stall long enough at shutdown to lose the close packet.
+                    RunAdb("-s " + serial + " forward tcp:" + LocalPort + " tcp:22222");
                     if (sock != null) { try { sock.Close(); } catch { } }
                     sock = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
                     sock.Connect("127.0.0.1", LocalPort);
