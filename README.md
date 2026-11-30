@@ -1,5 +1,7 @@
 # TF2Lite
 
+**Download:** the ready-to-run exe is on the [Releases page](https://github.com/Carsonn-Liu/TF2Lite/releases/latest).
+
 A lightweight replacement for Jonsbo's J-Center for the **Jonsbo TF2-360SC** AIO, whose pump head
 has a 480×480 screen. It shows live CPU/GPU temperatures in the official layouts, lets you pick any
 background, and turns the screen off at shutdown, as J-Center does. It uses about 60 MB of RAM
