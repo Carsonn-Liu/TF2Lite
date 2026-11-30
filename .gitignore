@@ -1,0 +1,12 @@
+out/
+*.exe
+*.dll
+*.sys
+*.log
+tf2lite.ini
+themes/
+fonts/
+backgrounds/
+*.jpg
+*.gif
+*.png
